@@ -363,75 +363,44 @@
     .aac-col { background: var(--black) !important; color: var(--white); }
     .aac-col .aac-note { color: var(--text) !important; }
 
-  </style>
+  
+/* Q1 2027 registration state */
+.q1-closed{display:none !important;}
+body.q1-reg-closed .q1-open{display:none !important;}
+body.q1-reg-closed .q1-closed{display:revert !important;}
+body.q1-reg-closed #q1-bar{display:none !important;}
+.q1-closed-note{text-align:center;font-family:'Space Mono',monospace;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);margin:0;}
+.q1-bundle{margin:32px auto 0;max-width:760px;border:1px solid var(--light-border, var(--border));border-radius:14px;padding:28px;text-align:center;background:var(--cream-white, transparent);}
+.q1-bundle-tag{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.q1-bundle h3{margin:0 0 10px;}
+.q1-bundle p{margin:0 auto 20px;max-width:560px;}
+.q1-sprint-line{text-align:center;margin:18px auto 0;max-width:620px;font-size:.95rem;}
+.q1-sprint-line a{color:var(--accent);}
+</style>
 </head>
 <body>
-<!-- BFCM 2026 Accountability Bundle: sticky banner + popup. Auto-hides after Mon Nov 30, 11:59 PM ET. Safe to delete after. -->
+<!-- Q1 2027 registration bar. Hidden after Q1 registration closes (see Q1 state script near the end of the page). -->
 <style>
-#bfcm-bundle-bar{display:none;position:sticky;top:0;z-index:1000;background:#0d0d0d;border-bottom:2px solid #6B8E5A;padding:11px 20px;text-align:center;font-family:'Inter',sans-serif;font-size:.95rem;line-height:1.45;color:#f0ece0;}
-#bfcm-bundle-bar .bb-tag{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#0d0d0d;background:#6B8E5A;padding:3px 8px;border-radius:4px;margin-right:10px;white-space:nowrap;}
-#bfcm-bundle-bar a{color:#6B8E5A;font-weight:600;text-decoration:none;white-space:nowrap;margin-left:8px;}
-#bfcm-bundle-bar a:hover{text-decoration:underline;}
-#bfcm-bundle-bar .bb-short{display:none;}
-@media (max-width:700px){#bfcm-bundle-bar .bb-long{display:none;}#bfcm-bundle-bar .bb-short{display:inline;}#bfcm-bundle-bar{font-size:.9rem;padding:10px 14px;}}
-#bfcm-pop{display:none;position:fixed;inset:0;z-index:100000;background:rgba(13,13,13,.62);align-items:center;justify-content:center;padding:20px;}
-#bfcm-pop.open{display:flex;}
-#bfcm-pop .bp-card{position:relative;background:#fdfbf6;color:#17140f;max-width:480px;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:'Inter',sans-serif;max-height:92vh;overflow-y:auto;}
-#bfcm-pop .bp-top{background:#0d0d0d;color:#6B8E5A;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 28px;border-bottom:2px solid #6B8E5A;}
-#bfcm-pop .bp-body{padding:28px;}
-#bfcm-pop h2{font-family:'Sora',sans-serif;font-weight:700;font-size:1.75rem;line-height:1.2;margin:0 0 10px;color:#17140f;}
-#bfcm-pop p{font-size:1.02rem;line-height:1.65;margin:0 0 16px;color:#3d3a33;}
-#bfcm-pop ul{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid #e3ddd0;}
-#bfcm-pop li{padding:11px 0;border-bottom:1px solid #e3ddd0;font-size:1rem;color:#17140f;}
-#bfcm-pop li span{color:#6f6a60;font-size:.9rem;margin-left:6px;}
-#bfcm-pop .bp-price{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#17140f;margin:0 0 6px;}
-#bfcm-pop .bp-price small{font-family:'Space Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#6f6a60;font-weight:400;margin-left:8px;}
-#bfcm-pop .bp-cta{display:block;text-align:center;background:#6B8E5A;color:#0d0d0d;font-weight:700;font-size:1.02rem;text-decoration:none;padding:15px 20px;border-radius:8px;margin:18px 0 12px;}
-#bfcm-pop .bp-later{display:block;width:100%;background:none;border:0;color:#6f6a60;font-size:.9rem;cursor:pointer;padding:4px;font-family:'Inter',sans-serif;}
-#bfcm-pop .bp-note{font-size:.88rem;color:#6f6a60;margin:0;}
-#bfcm-pop .bp-note a{color:#17140f;}
-#bfcm-pop .bp-x{position:absolute;top:6px;right:12px;background:none;border:0;color:#bdb6a8;font-size:28px;line-height:1;cursor:pointer;}
+#q1-bar{display:block;position:sticky;top:0;z-index:1000;background:#0d0d0d;border-bottom:2px solid #6B8E5A;padding:11px 20px;text-align:center;font-family:'Inter',sans-serif;font-size:.95rem;line-height:1.45;color:#f0ece0;}
+#q1-bar .bb-tag{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#0d0d0d;background:#6B8E5A;padding:3px 8px;border-radius:4px;margin-right:10px;white-space:nowrap;}
+#q1-bar a{color:#6B8E5A;font-weight:600;text-decoration:none;white-space:nowrap;margin-left:8px;}
+#q1-bar a:hover{text-decoration:underline;}
+#q1-bar .bb-short{display:none;}
+@media (max-width:700px){#q1-bar .bb-long{display:none;}#q1-bar .bb-short{display:inline;}#q1-bar{font-size:.9rem;padding:10px 14px;}}
 </style>
-<div id="bfcm-bundle-bar"><span class="bb-tag">BFCM Weekend</span><span class="bb-long">The Accountability Bundle: SMAC + WAC + AAC, 3 months for $147. Save $34, ends Monday 11:59 PM ET.</span><span class="bb-short">All 3 challenges for $147. Save $34.</span><a href="https://buy.stripe.com/fZu4gzdq30sD99Q1OFbo40t">Get the bundle &rarr;</a></div>
-<div id="bfcm-pop" role="dialog" aria-modal="true" aria-label="Accountability Bundle offer">
-  <div class="bp-card">
-    <button class="bp-x" aria-label="Close">&times;</button>
-    <div class="bp-top">BFCM Weekend · Ends Mon 11:59 PM ET</div>
-    <div class="bp-body">
-      <h2>All three challenges. One checkout.</h2>
-      <p>Lock in your January seats before public registration opens Dec 15.</p>
-      <ul>
-        <li>January SMAC round<span>social</span></li>
-        <li>January WAC round<span>website</span></li>
-        <li>3 months of AAC<span>ads</span></li>
-      </ul>
-      <div class="bp-price">$147<small>Save $34</small></div>
-      <a class="bp-cta" href="https://buy.stripe.com/fZu4gzdq30sD99Q1OFbo40t">Get the Bundle for $147</a>
-      <p class="bp-note">Join <a href="https://templetonimage.com/academy">Templeton Academy</a> by Dec 31 and the full $147 counts toward your founders membership.</p>
-      <button class="bp-later">Maybe later</button>
-    </div>
-  </div>
-</div>
+<div id="q1-bar" class="q1-open"><span class="bb-tag">Q1 2027</span><span class="bb-long">Registration is open for the January round. Closes January 5, 11:59 PM ET.</span><span class="bb-short">Q1 registration closes Jan 5.</span><a href="#pricing">Join &rarr;</a></div>
 <script>(function(){
-  if(new Date()>=new Date('2026-12-01T04:59:00Z'))return;
-  var bar=document.getElementById('bfcm-bundle-bar'),pop=document.getElementById('bfcm-pop');
-  bar.style.display='block';
-  function fit(){var h=bar.offsetHeight,nav=document.querySelector('nav'),mm=document.getElementById('mobileMenu');
+  var bar=document.getElementById('q1-bar');
+  function fit(){if(getComputedStyle(bar).display==='none')return;var h=bar.offsetHeight,nav=document.querySelector('nav'),mm=document.getElementById('mobileMenu');
     if(nav&&getComputedStyle(nav).position==='sticky')nav.style.top=h+'px';
     if(mm&&nav)mm.style.top=(h+nav.offsetHeight)+'px';}
-  window.addEventListener('load',fit);window.addEventListener('resize',fit);fit();
-  function close(){pop.classList.remove('open');}
-  pop.querySelector('.bp-x').onclick=close;pop.querySelector('.bp-later').onclick=close;
-  pop.addEventListener('click',function(e){if(e.target===pop)close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-  var seen=false;try{seen=sessionStorage.getItem('bfcmPopSeen')==='1';}catch(e){}
-  if(!seen)setTimeout(function(){pop.classList.add('open');try{sessionStorage.setItem('bfcmPopSeen','1');}catch(e){}},5000);
+  window.addEventListener('load',fit);window.addEventListener('resize',fit);
 })();</script>
 
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">AAC <span>2026</span></a>
+  <a href="#" class="nav-logo">AAC <span>2027</span></a>
   <div class="nav-links">
     <a href="#how-it-works" class="nav-link">How It Works</a>
     <a href="#compare" class="nav-link">Compare</a>
@@ -440,7 +409,7 @@
   </div>
   <div style="display:flex; align-items:center; gap:12px;">
     <a href="https://app.jointheaac.com" class="nav-login" target="_blank" rel="noopener">Member Login</a>
-    <a href="https://buy.stripe.com/5kQ14n71F6R185MfFvbo40b" class="nav-cta" target="_blank" rel="noopener">Buy AAC Membership</a>
+    <a href="#pricing" class="nav-cta">Join AAC</a>
     <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -458,15 +427,15 @@
 
 <!-- HERO -->
 <section class="hero">
-  <p class="hero-kicker fade-up"><span class="live-dot"></span> Enrollment open now &middot; October 2026</p>
+  <p class="hero-kicker fade-up"><span class="live-dot"></span> <span class="q1-open">Q1 2027 Registration Open · Closes January 5</span><span class="q1-closed">Q1 2027 Is Underway · Registration Closed</span></p>
   <h1 class="fade-up delay-1">Your Ad Budget<br>Isn't the Problem.<br><em>Inconsistency Is.</em></h1>
   <p class="hero-sub fade-up delay-2">AAC is a proof-based <strong>Ad Accountability Challenge</strong> that keeps you running, reviewing, and iterating on your paid ads every single week, so every dollar compounds instead of disappearing. 7-day free trial, then $27/mo.</p>
   <div class="hero-note-box fade-up delay-2"><strong>The core commitment:</strong> keep at least one active, spending ad campaign running every week, even if it's $1/day. Miss two consecutive weekly deadlines and access is paused until you upload proof.</div>
   <div class="hero-actions fade-up delay-3">
-    <a href="#pricing" class="btn-primary">Buy AAC Membership</a>
+    <a href="#pricing" class="btn-primary">Join AAC</a>
     <a href="#how-it-works" class="btn-ghost">See How It Works</a>
   </div>
-  <p class="hero-note fade-up delay-4">Enrollment open now &nbsp;·&nbsp; 7-day free trial, then $27/mo</p>
+  <p class="hero-note fade-up delay-4">Q1 2027 · Starts January 1 &nbsp;·&nbsp; 7-day free trial, then $27/mo</p>
   <div class="hero-ui fade-up delay-4">
     <div class="ui-panel">
       <div class="ui-panel-header">
@@ -671,7 +640,7 @@
       <span class="tag">The reward</span>
       <h2>Earn AAC All-Star Status</h2>
       <p>AAC All-Star goes to members who hit every single weekly submission deadline within a calendar month, four submissions, all of them. No exceptions, no partial credit.</p>
-      <a href="https://buy.stripe.com/5kQ14n71F6R185MfFvbo40b" class="btn-primary" target="_blank" rel="noopener">Buy AAC Membership</a>
+      <a href="#pricing" class="btn-primary q1-open">Join AAC →</a>
       <div class="allstar-meta">
         <span>Zero misses required</span>
         <span>Meta or Google ad credit</span>
@@ -700,7 +669,7 @@
       <thead>
         <tr>
           <th style="text-align: left; padding: 14px 16px; font-family: 'Space Mono', monospace; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--light-border); width: 22%;">Feature</th>
-          <th style="text-align: center; padding: 14px 16px; border-radius: 12px 12px 0 0; color: var(--accent); font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .06em;" class="aac-col">AAC 2026</th>
+          <th style="text-align: center; padding: 14px 16px; border-radius: 12px 12px 0 0; color: var(--accent); font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .06em;" class="aac-col">AAC 2027</th>
           <th style="text-align: center; padding: 14px 12px; font-family: 'Space Mono', monospace; font-size: .65rem; letter-spacing: .06em; border-bottom: 1px solid var(--light-border); line-height: 1.6;"><span style="color: var(--ink); font-weight: 700;">Momentum</span><br><span style="color: var(--ink-muted);">Laurel Porti&eacute;</span></th>
           <th style="text-align: center; padding: 14px 12px; font-family: 'Space Mono', monospace; font-size: .65rem; letter-spacing: .06em; border-bottom: 1px solid var(--light-border); line-height: 1.6;"><span style="color: var(--ink); font-weight: 700;">Ad Bootcamps</span><br><span style="color: var(--ink-muted);">e.g. FB Ads Bootcamp</span></th>
           <th style="text-align: center; padding: 14px 12px; font-family: 'Space Mono', monospace; font-size: .65rem; letter-spacing: .06em; border-bottom: 1px solid var(--light-border); line-height: 1.6;"><span style="color: var(--ink); font-weight: 700;">Habit Apps</span><br><span style="color: var(--ink-muted);">e.g. Streaks, Habitica</span></th>
@@ -778,7 +747,7 @@
     <div class="section-header">
       <span class="tag">How Much Is It?</span>
       <h2>Start Free. Stay Consistent.</h2>
-      <p>Enrollment is open now for October 2026.</p>
+      <p>The Q1 round starts January 1, 2027, on the same schedule as SMAC and WAC. Registration closes January 5.</p>
     </div>
     <div class="pricing-grid">
       <div class="pricing-card featured">
@@ -799,10 +768,17 @@
           <li>AAC All-Star eligibility</li>
           <li>Access paused if you miss 2 consecutive weeks</li>
         </ul>
-        <a href="https://buy.stripe.com/5kQ14n71F6R185MfFvbo40b" class="btn-primary" style="width:100%; text-align:center; display:block;" target="_blank" rel="noopener">Buy AAC Membership &ndash; October 2026</a>
-        <p style="text-align:center; font-family:'Space Mono',monospace; font-size:.72rem; color:var(--ink-muted); margin-top:10px; letter-spacing:.04em;">7-day free trial starts immediately after checkout.</p>
+        <a href="https://buy.stripe.com/aFa9ATclZ7V53Pwbpfbo40f" class="btn-primary q1-open" style="width:100%; text-align:center; display:block;" target="_blank" rel="noopener">Join AAC, Q1 2027 →</a><p class="q1-closed q1-closed-note">Q1 registration is closed.</p>
+        <p style="text-align:center; font-family:'Space Mono',monospace; font-size:.72rem; color:var(--ink-muted); margin-top:10px; letter-spacing:.04em;" class="q1-open">7-day free trial starts immediately after checkout.</p>
       </div>
     </div>
+    <div class="q1-bundle q1-open">
+      <div class="q1-bundle-tag">The Accountability Bundle</div>
+      <h3>SMAC + WAC + AAC for Q1 2027</h3>
+      <p>Social, website, and ads on one schedule. All three challenges, January to March, in one checkout. <strong>$147, save $34</strong> versus joining each one separately.</p>
+      <a href="https://buy.stripe.com/fZu4gzdq30sD99Q1OFbo40t" class="btn-primary" target="_blank" rel="noopener" style="background:var(--accent); border-color:var(--accent); color:var(--white);">Get the Bundle →</a>
+    </div>
+    <p class="q1-sprint-line q1-open">Not sure yet? Try the <a href="https://theaccountabilityco.com/sprint/">free 2-week Systems Sprint</a>, January 1 to 14. Sprint finishers get 15% off a full challenge.</p>
   </div>
 </section>
 
@@ -838,8 +814,8 @@
         <div class="faq-a">Miss one week and you get a warning. Miss a second consecutive week and your access is paused. You'll see a single-screen prompt to upload proof of an active campaign, once you do, access restores immediately and your 2-week window resets. You also lose All-Star eligibility for that calendar month.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">When does enrollment reopen?</div>
-        <div class="faq-a">Enrollment is open now for October 2026. You can join today, no waitlist required.</div>
+        <div class="faq-q">When can I join?</div>
+        <div class="faq-a">Q1 2027 registration is open until January 5 at 11:59 PM ET. The round starts January 1 alongside SMAC and WAC. After January 5, the next round opens in March.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Is this connected to SMAC and WAC?</div>
@@ -852,16 +828,16 @@
 <!-- FINAL CTA -->
 <section class="final-cta">
   <h2>Stop Letting Your<br>Campaigns Go Dark.</h2>
-  <p>Enrollment is open now at $27/mo after a 7-day free trial.</p>
-  <a href="https://buy.stripe.com/5kQ14n71F6R185MfFvbo40b" class="btn-primary" style="position:relative; z-index:1;" target="_blank" rel="noopener">Buy AAC Membership &ndash; October 2026</a>
-  <p class="final-note">Enrollment open now &nbsp;·&nbsp; 7-day free trial, then $27/mo</p>
+  <p><span class="q1-open">Q1 2027 registration closes January 5 at 11:59 PM ET.</span><span class="q1-closed">Q1 2027 is underway. The next round opens in March.</span></p>
+  <a href="#pricing" class="btn-primary q1-open" style="position:relative; z-index:1;">Join AAC →</a><a href="https://app.jointheaac.com" class="btn-primary q1-closed" style="position:relative; z-index:1;">Visit →</a>
+  <p class="final-note">Q1 2027 · January–March &nbsp;·&nbsp; 7-day free trial, then $27/mo</p>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">AAC <span>Ad Accountability Challenge</span></div>
   <p>Created by <a href="https://www.natetempleton.com">Nate Templeton</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="cookies.html">Cookie Policy</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></p>
-  <p style="margin-top:16px; font-family:'Space Mono',monospace; font-size:.7rem; color:var(--muted);">© 2026 Nate Templeton. All rights reserved.</p>
+  <p style="margin-top:16px; font-family:'Space Mono',monospace; font-size:.7rem; color:var(--muted);">© 2027 Nate Templeton. All rights reserved.</p>
   <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px;">
     <div class="sister-badge">
       Also by Nate: <a href="https://www.joinsmac.com">SMAC, Social Media Accountability Challenge</a> &nbsp;|&nbsp; <a href="https://www.joinwac.com">WAC, Website Accountability Challenge →</a>
@@ -967,6 +943,16 @@
       localStorage.setItem(KEY, 'declined');
       banner.classList.remove('show');
     });
+  })();
+</script>
+<script>
+  // Q1 2027 registration state. Open until Jan 5, 11:59 PM ET.
+  // ?sprint=1 keeps the buy buttons visible for Sprint converts until Jan 18, 11:59 PM ET.
+  (function(){
+    var CLOSE = new Date('2027-01-05T23:59:59-05:00').getTime();
+    var SPRINT_CLOSE = new Date('2027-01-18T23:59:59-05:00').getTime();
+    var now = Date.now(), sprint = /[?&]sprint=1/.test(location.search);
+    if (now > CLOSE && !(sprint && now <= SPRINT_CLOSE)) document.body.classList.add('q1-reg-closed');
   })();
 </script>
 </body>
